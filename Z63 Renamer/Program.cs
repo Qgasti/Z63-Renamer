@@ -11,7 +11,7 @@ var videoExts = new[] { ".mp4", ".nev" };
 var folderBrowser = new FolderBrowserDialog
 {
     Description = "Select folder to process",
-    RootFolder = currentDir,
+    SelectedPath = currentDir,
     ShowNewFolderButton = false
 };
 if (folderBrowser.ShowDialog() == DialogResult.OK)
