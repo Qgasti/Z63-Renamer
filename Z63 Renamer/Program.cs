@@ -1,13 +1,30 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
+using System.Windows.Forms;
 
 string currentDir = AppDomain.CurrentDomain.BaseDirectory;
-
+string workDir = string.Empty;
 var imageExts = new[] { ".jpg", ".nef" };
 var videoExts = new[] { ".mp4", ".nev" };
 
-var allFiles = Directory.GetFiles(currentDir, "*.*", SearchOption.AllDirectories)
+var folderBrowser = new FolderBrowserDialog
+{
+    Description = "Select folder to process",
+    RootFolder = currentDir,
+    ShowNewFolderButton = false
+};
+if (folderBrowser.ShowDialog() == DialogResult.OK)
+{
+    workDir = folderBrowser.SelectedPath;
+}
+else
+{
+    Console.WriteLine("No folder selected. Exiting.");
+    return;
+}
+
+var allFiles = Directory.GetFiles(workDir, "*.*", SearchOption.AllDirectories)
     .Where(f => imageExts.Contains(Path.GetExtension(f).ToLower()) || 
                 videoExts.Contains(Path.GetExtension(f).ToLower()))
     .ToList();
